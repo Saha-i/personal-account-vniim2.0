@@ -1,0 +1,147 @@
+body {
+  background: #eef3f6;
+}
+
+/* ширина карточки регистрации — без inline-стиля, чтобы не ослаблять CSP */
+.auth-wrap {
+  max-width: 760px;
+}
+
+.brand {
+  color: #0b4f6c;
+}
+
+.card {
+  border-top: 4px solid #0b4f6c;
+}
+
+.btn-primary {
+  --bs-btn-bg: #0b4f6c;
+  --bs-btn-border-color: #0b4f6c;
+  --bs-btn-hover-bg: #083c53;
+  --bs-btn-hover-border-color: #083c53;
+  --bs-btn-active-bg: #083c53;
+  --bs-btn-active-border-color: #083c53;
+  --bs-btn-disabled-bg: #7c9aa8;
+  --bs-btn-disabled-border-color: #7c9aa8;
+  --bs-btn-focus-shadow-rgb: 11, 79, 108;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #0b4f6c;
+  --bs-btn-border-color: #0b4f6c;
+  --bs-btn-hover-bg: #0b4f6c;
+  --bs-btn-hover-border-color: #0b4f6c;
+  --bs-btn-active-bg: #0b4f6c;
+  --bs-btn-active-border-color: #0b4f6c;
+  --bs-btn-focus-shadow-rgb: 11, 79, 108;
+}
+
+.btn-link {
+  --bs-btn-color: #0b4f6c;
+  --bs-btn-hover-color: #083c53;
+  --bs-btn-active-color: #083c53;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #7fa9ba;
+  box-shadow: 0 0 0 0.2rem rgba(11, 79, 108, 0.15);
+}
+
+.form-check-input:checked {
+  background-color: #0b4f6c;
+  border-color: #0b4f6c;
+}
+
+.form-check-input:focus {
+  border-color: #7fa9ba;
+  box-shadow: 0 0 0 0.2rem rgba(11, 79, 108, 0.15);
+}
+
+.badge-brand {
+  background: #0b4f6c;
+}
+
+.nav-pills {
+  --bs-nav-pills-link-active-bg: #0b4f6c;
+}
+
+.need-phone .form-control {
+  border-color: #ffc107;
+  box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.2);
+}
+
+.min-w-0 {
+  min-width: 0;
+}
+
+@media (max-width: 575.98px) {
+  .form-control,
+  .form-select {
+    font-size: 16px;
+  }
+
+  .btn:not(.btn-sm) {
+    min-height: 44px;
+  }
+}
+
+.nav-pills .nav-link {
+  --bs-nav-link-color: #0b4f6c;
+  --bs-nav-link-hover-color: #083c53;
+}
+
+/* ---------- карточки СИ ---------- */
+
+.item-card .form-label {
+
+  margin-bottom: 0.25rem;
+  color: #4b6570;
+}
+
+.item-card .reg-note {
+  font-size: 0.75rem;
+  line-height: 1.25;
+  margin-top: 4px;
+}
+
+.item-card .item-head-name {
+  max-width: 46vw;
+}
+
+@media (min-width: 992px) {
+  .item-card .item-head-name {
+    max-width: 30rem;
+  }
+}
+
+
+/* ---------- автозаполнение: зелёная рамка Bootstrap .is-valid, как в ТЗ ---------- */
+
+.auto-legend {
+  color: var(--bs-form-valid-color);
+  border: 1px solid var(--bs-form-valid-border-color);
+  border-radius: 4px;
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+/* ---------- заводские номера и стоимость ---------- */
+
+.item-card .item-price[readonly] {
+  background-color: #f8fafb;
+}
+
+.item-card .serial-idx {
+  min-width: 2.25rem;
+  justify-content: center;
+}
+
+.item-card .serial-remove {
+  min-width: 2rem;
+}
+
+#transportBlock {
+  background: #f8fafb;
+}

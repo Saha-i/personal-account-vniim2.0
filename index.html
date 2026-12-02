@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b4f6c">
+    <title>Регистрация личного кабинета</title>
+    <link href="bootstrap/css/bootstrap.css" rel="stylesheet">
+    <link href="assets/app.css?v=15" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container auth-wrap py-4 py-md-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-3 p-sm-4">
+                <h1 class="h3 brand mb-2" id="formTitle">Регистрация личного кабинета</h1>
+
+                <form id="registerForm" novalidate>
+                <div class="mb-3">
+                    <label class="form-label" for="email">Электронная почта</label>
+                    <input id="email" type="email" class="form-control" autocomplete="email" inputmode="email" placeholder="name@company.ru">
+                    <div class="invalid-feedback">Укажите почту, например name@company.ru</div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-sm-6">
+                        <label class="form-label" for="password">Пароль</label>
+                        <input id="password" type="password" class="form-control" minlength="8" autocomplete="new-password" placeholder="минимум 8 символов">
+                        <div class="invalid-feedback">Минимум 8 символов</div>
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="form-label" for="confirmPassword">Подтверждение пароля</label>
+                        <input id="confirmPassword" type="password" class="form-control" minlength="8" autocomplete="new-password">
+                        <div class="invalid-feedback">Пароли не совпадают</div>
+                    </div>
+                </div>
+
+                <h2 class="h6 text-uppercase text-muted mt-0 mb-2">Представитель</h2>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-sm-6">
+                        <label class="form-label" for="personName">ФИО</label>
+                        <input id="personName" class="form-control" autocomplete="name" placeholder="Иванов Иван Иванович">
+                        <div class="invalid-feedback">Укажите ФИО полностью</div>
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="form-label" for="position">Должность</label>
+                        <input id="position" class="form-control" placeholder="Главный метролог">
+                        <div class="invalid-feedback">Укажите должность</div>
+                    </div>
+                </div>
+
+                <h2 class="h6 text-uppercase text-muted mt-4 mb-1">МЧД / доверенность</h2>
+                <p class="form-text mt-0 mb-2">Заполните, если документы подписывает представитель по доверенности. Руководитель может пропустить этот блок.</p>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-sm-7">
+                        <label class="form-label" for="mchdNumber">Номер МЧД</label>
+                        <input id="mchdNumber" class="form-control" maxlength="64" autocomplete="off" placeholder="Например, 8d3f5a2c-1b4e-4c7a-9f21-6e0d2b7a4c11">
+                        <div class="invalid-feedback">Укажите номер МЧД</div>
+                    </div>
+                    <div class="col-sm-5">
+                        <label class="form-label" for="mchdDate">Дата выдачи</label>
+                        <input id="mchdDate" type="date" class="form-control" min="2000-01-01">
+                        <div class="invalid-feedback">Укажите дату выдачи — не позже сегодняшней</div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="mchdCenter">Удостоверяющий центр</label>
+                        <input id="mchdCenter" class="form-control" maxlength="200" list="caList" autocomplete="off" placeholder="Выберите из списка или впишите">
+                        <datalist id="caList">
+                            <option value="УЦ ФНС России"></option>
+                            <option value="УЦ Федерального казначейства"></option>
+                            <option value="АО «ПФ «СКБ Контур»"></option>
+                            <option value="ООО «Компания «Тензор»"></option>
+                            <option value="АО «Калуга Астрал»"></option>
+                        </datalist>
+                        <div class="invalid-feedback">Укажите удостоверяющий центр</div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="powerFile">Доверенность (PDF)</label>
+                        <input id="powerFile" type="file" class="form-control" accept="application/pdf,.pdf">
+                        <div class="invalid-feedback" id="powerFileError"></div>
+                        <div class="form-text" id="powerFileHint">Необязательно. PDF до 10 МБ, файл хранится в этом браузере.</div>
+                    </div>
+                </div>
+
+                <h2 class="h6 text-uppercase text-muted mt-4 mb-1">Организация</h2>
+
+                <label class="form-label" for="inn">ИНН</label>
+                <div class="input-group mb-2">
+                    <input id="inn" class="form-control" inputmode="numeric" maxlength="12" placeholder="10 или 12 цифр" autocomplete="off" aria-describedby="innError">
+                    <button class="btn btn-primary" type="button" id="find">Заполнить</button>
+                </div>
+                <div class="invalid-feedback d-block" id="innError" role="alert"></div>
+                <div class="d-flex flex-wrap align-items-center gap-2 mt-2" id="demo" aria-live="polite"></div>
+                <p class="small text-success mt-2 mb-0" id="innOk" hidden></p>
+
+                <div class="mb-3 mt-3">
+                    <label class="form-label" for="name">Название организации</label>
+                    <input id="name" class="form-control" readonly placeholder="Заполнится по ИНН">
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-sm-6">
+                        <label class="form-label" for="kpp" id="kppLabel">КПП</label>
+                        <input id="kpp" class="form-control" readonly placeholder="Заполнится по ИНН">
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="form-label" for="ogrn" id="ogrnLabel">ОГРН</label>
+                        <input id="ogrn" class="form-control" readonly placeholder="Заполнится по ИНН">
+                    </div>
+                </div>
+
+                <div class="mb-3" id="phoneBlock">
+                    <label class="form-label" for="phone">Телефон</label>
+                    <input id="phone" type="tel" class="form-control" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__">
+                    <div class="invalid-feedback">Введите номер полностью: +7 (999) 123-45-67</div>
+                    <div class="form-text" id="phoneHint">Номер заполните сами.</div>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="consent">
+                    <label class="form-check-label small" for="consent">
+                    Согласен на <span class="brand">обработку персональных данных</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-2" id="submitBtn">Зарегистрироваться</button>
+                <div id="msg" class="mt-3" role="alert" aria-live="polite"></div>
+                </form>
+
+                <form id="loginForm" hidden novalidate>
+                    <div class="mb-3">
+                        <label class="form-label" for="loginEmail">Электронная почта</label>
+                        <input id="loginEmail" type="email" class="form-control" autocomplete="email" inputmode="email">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="loginPassword">Пароль</label>
+                        <input id="loginPassword" type="password" class="form-control" autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2" id="loginBtn">Войти</button>
+                    <div id="loginMsg" class="mt-3" role="alert" aria-live="polite"></div>
+                    <div class="text-center mt-3">
+                        <span class="text-muted small">Нет аккаунта?</span>
+                        <button type="button" class="btn btn-link btn-sm p-0 align-baseline" id="toRegister">Зарегистрироваться</button>
+                    </div>
+                </form>
+
+                <div class="text-center mt-3" id="switchNote">
+                    <span class="text-muted small">Уже есть аккаунт?</span>
+                    <button type="button" class="btn btn-link btn-sm p-0 align-baseline" id="toLogin">Войти</button>
+                </div>
+            </div>
+        </div>
+
+        <p class="text-muted small text-center mt-3 mb-0">
+            Демо-режим 
+        </p>
+    </div>
+
+    <script src="assets/data.js?v=15"></script>
+    <script src="assets/store.js?v=15"></script>
+    <script src="assets/register.js?v=15"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# собранный автономный сервер — пересобирается командой npm run build:win
+poverka-lk.exe
+
+node_modules/
+*.log
+*.map

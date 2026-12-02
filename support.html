@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b4f6c">
+    <title>Поддержка — Личный кабинет</title>
+    <link href="bootstrap/css/bootstrap.css" rel="stylesheet">
+    <link href="assets/app.css?v=15" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar bg-white border-bottom sticky-top">
+        <div class="container">
+            <div class="d-flex align-items-center gap-2 min-w-0 me-3">
+                <span class="brand fw-semibold">Поддержка</span>
+                <span class="text-muted small text-truncate d-none d-sm-inline" id="supportOrg">Загрузка…</span>
+            </div>
+            <div class="d-flex gap-2 flex-shrink-0">
+                <a class="btn btn-sm btn-outline-primary" href="main.html">В кабинет</a>
+                <button type="button" class="btn btn-sm btn-outline-primary" id="supportLogout">Выйти</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-3 py-md-4">
+
+        <h1 class="h4 brand mb-1">Обращение в поддержку</h1>
+        <p class="text-muted small mb-3">Опишите проблему своими словами. Можно приложить фото, видео или PDF — до 5 файлов, каждый не больше 10 МБ.</p>
+
+        <form class="card shadow-sm mb-4" id="supportForm" novalidate>
+            <div class="card-body p-3 p-sm-4">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label" for="supportSubject">Тема</label>
+                        <input id="supportSubject" class="form-control" maxlength="120" placeholder="Коротко: например, не подтягивается тип СИ по номеру реестра">
+                        <div class="form-text">Сформулируйте сами — до 120 символов.</div>
+                        <div class="invalid-feedback">Укажите тему обращения</div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="supportMessage">Что случилось</label>
+                        <textarea id="supportMessage" class="form-control" rows="6" maxlength="2000" placeholder="Например: в заявке ЗВ-2026-0007 не подтянулся тип СИ, хотя номер реестра указан верно."></textarea>
+                        <div class="form-text d-flex justify-content-between gap-2">
+                            <span>Минимум 10 символов — чем конкретнее, тем быстрее разберёмся.</span>
+                            <span id="supportCounter">0 / 2000</span>
+                        </div>
+                        <div class="invalid-feedback">Опишите проблему — минимум 10 символов</div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="supportFiles">Вложения</label>
+                        <input class="form-control" id="supportFiles" type="file" multiple accept="image/*,video/mp4,video/quicktime,application/pdf">
+                        <div class="form-text">До 5 файлов: фото, видео MP4/MOV, PDF. Каждый — не больше 10 МБ.</div>
+                        <ul class="list-unstyled small text-muted mt-2 mb-0" id="supportFileList"></ul>
+                    </div>
+                </div>
+
+                <div class="form-text mt-3 mb-2" id="supportMsg" role="alert" aria-live="polite"></div>
+
+                <button type="submit" class="btn btn-primary" id="supportSubmit">Отправить обращение</button>
+            </div>
+        </form>
+
+        <section aria-labelledby="supportHistoryTitle">
+            <h2 class="h6 text-uppercase text-muted mb-2" id="supportHistoryTitle">Мои обращения</h2>
+            <div id="supportHistory"></div>
+        </section>
+
+    </main>
+
+    <script src="assets/data.js?v=15"></script>
+    <script src="assets/store.js?v=15"></script>
+    <script src="assets/support.js?v=1"></script>
+</body>
+</html>
